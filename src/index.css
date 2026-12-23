@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-accent: #d6a548;
+  --color-accent-deep: #c39135;
+  --color-ink: #14191c;
+  --color-slate: #28333a;
+  --color-muted: #525e64;
+  --color-line: #d3d9dc;
+  --color-mist: #eef0f1;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible:not(form.bg-white *) {
+    outline-color: var(--color-accent);
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+@utility title {
+  @apply text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl;
+}
+@utility field {
+  @apply w-full rounded-md border border-[#8b9998] bg-white px-4 py-3 text-base text-ink placeholder:text-[#6b7a79] focus:border-ink focus:outline-2 focus:outline-offset-0 focus:outline-ink;
+}
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 py-3.5 font-semibold transition-colors;
+}
+
+/* Linka z loga, která se při načtení „rozjede“ */
+.route-draw {
+  stroke-dasharray: 1;
+  animation: draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .route-draw { animation: none; }
+  * { transition: none !important; }
+}
